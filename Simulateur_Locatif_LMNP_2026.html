@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="LMNP 2026" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Simulateur locatif meublé LMNP 2026 : recettes, abattement Micro-BIC 30 %, base imposable, prélèvements sociaux, TMI et charges annuelles." />
+
+  <!-- Manifeste PWA inline pour usage autonome sur écran d'accueil iPhone -->
+  <link
+    rel="manifest"
+    href="data:application/manifest+json,%7B%22name%22%3A%22Simulateur%20Locatif%20LMNP%202026%22%2C%22short_name%22%3A%22LMNP%202026%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f8fafc%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520192%2520192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2742%27%2520fill%3D%27%230f172a%27%2F%3E%253Ctext%2520x%3D%2796%27%2520y%3D%27114%27%2520font-size%3D%2752%27%2520font-family%3D%27Arial%2Csans-serif%27%2520font-weight%3D%27700%27%2520fill%3D%27%23ffffff%27%2520text-anchor%3D%27middle%27%3ELMNP%3C%2Ftext%3E%253C%2Fsvg%3E%22%2C%22sizes%3A%22192x192%22%2C%22type%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f172a'/%3E%3Ctext x='90' y='100' font-size='44' font-family='-apple-system,Arial,sans-serif' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ELMNP%3C/text%3E%3Ctext x='90' y='134' font-size='22' font-family='-apple-system,Arial,sans-serif' font-weight='600' fill='%2394a3b8' text-anchor='middle'%3E2026%3C/text%3E%3C/svg%3E"
+  />
+
+  <title>Simulateur Locatif LMNP 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      color-scheme: light;
+    }
+
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(env(safe-area-inset-bottom) + 28px);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    .no-wrap {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Curseur tactile fluide et précis sur mobile et ordinateur */
+    input[type="range"].lmnp-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 32px;
+      background: transparent;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    input[type="range"].lmnp-slider:focus {
+      outline: none;
+    }
+
+    input[type="range"].lmnp-slider::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+    }
+
+    input[type="range"].lmnp-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #0f172a;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      margin-top: -8px;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+
+    input[type="range"].lmnp-slider:active::-webkit-slider-thumb {
+      transform: scale(1.12);
+      background: #1e293b;
+    }
+
+    input[type="range"].lmnp-slider::-moz-range-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+    }
+
+    input[type="range"].lmnp-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #0f172a;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+
+    /* Masque les flèches natives sur input[type="number"] */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+  <main id="app" class="mx-auto w-full max-w-2xl px-4 pt-5 pb-10 space-y-5">
+    <!-- En-tête sobre -->
+    <header class="rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-5 shadow-xs">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
+            LMNP 2026 • Micro-BIC
+          </span>
+          <h1 class="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            Simulateur Locatif LMNP 2026
+          </h1>
+          <p class="mt-1 text-xs sm:text-sm text-slate-600">
+            Calcul annuel et mensuel : recettes, abattement 30 %, base imposable, prélèvements sociaux, TMI et charges.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="btnReset"
+          class="no-wrap rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 active:bg-slate-200 transition"
+          title="Réinitialiser les paramètres et charges"
+        >
+          Réinitialiser
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. Recettes locatives -->
+    <section aria-labelledby="recettesTitle" class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
+      <div>
+        <h2 id="recettesTitle" class="text-base sm:text-lg font-bold text-slate-900">
+          1. Recettes locatives
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500">
+          Loyers bruts annuels encaissés en location meublée.
+        </p>
+      </div>
+
+      <div>
+        <label for="recettesInput" class="block text-sm font-semibold text-slate-800 mb-1.5">
+          Recettes locatives brutes (€/an)
+        </label>
+        <!-- Champ annuel et symbole € côte à côte sur une seule ligne horizontale sans retour à la ligne -->
+        <div class="flex items-center gap-2 flex-nowrap w-full">
+          <input
+            type="number"
+            id="recettesInput"
+            inputmode="decimal"
+            min="0"
+            max="25000"
+            step="50"
+            value="1500"
+            class="w-full min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base font-bold text-slate-900 tabular-nums focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+          />
+          <span class="no-wrap text-base font-bold text-slate-700 px-1">€</span>
+        </div>
+      </div>
+
+      <!-- Un seul curseur réglé sur l'année (0 à 25 000 €, pas de 50 €), sans graduations en dessous -->
+      <div class="pt-0.5">
+        <input
+          type="range"
+          id="recettesSlider"
+          min="0"
+          max="25000"
+          step="50"
+          value="1500"
+          aria-label="Curseur des recettes locatives annuelles"
+          class="lmnp-slider"
+        />
+      </div>
+
+      <!-- Une seule ligne affichant l'équivalent mensuel calculé -->
+      <div class="flex items-center justify-between border-t border-slate-100 pt-2.5 text-sm tabular-nums">
+        <span class="text-slate-500 font-medium">Équivalent mensuel</span>
+        <span id="recettesMonthly" class="font-bold text-slate-900 no-wrap">125,00 €/mois</span>
+      </div>
+    </section>
+
+    <!-- 2. Fiscalité LMNP 2026 -->
+    <section aria-labelledby="fiscaliteTitle" class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h2 id="fiscaliteTitle" class="text-base sm:text-lg font-bold text-slate-900">
+            2. Fiscalité LMNP 2026
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500">
+            Régime Micro-BIC (abattement 30 %, plancher 305 €), prélèvements sociaux et TMI.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="btnComprendre"
+          aria-expanded="false"
+          aria-controls="comprendrePanel"
+          class="no-wrap inline-flex items-center gap-1 rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-900 hover:bg-sky-100 active:bg-sky-200 transition"
+        >
+          <span>? Comprendre</span>
+        </button>
+      </div>
+
+      <!-- Explication interactive du flux fiscal LMNP 2026 -->
+      <div id="comprendrePanel" class="hidden rounded-xl border border-sky-200 bg-sky-50/90 p-3.5 text-xs sm:text-sm text-sky-950 space-y-2 leading-relaxed">
+        <p class="font-bold text-sky-900">Flux fiscal LMNP 2026 (Régime Micro-BIC)</p>
+        <p>
+          <strong>1. Abattement Micro-BIC :</strong> L'abattement forfaitaire est de <strong>30 %</strong> sur vos recettes brutes, avec un <strong>plancher légal de 305 €</strong> (dans la limite des recettes perçues).
+        </p>
+        <p>
+          <strong>2. Base imposable :</strong> Elle correspond à <code>Recettes locatives − Abattement Micro-BIC</code>. C'est sur cette base que s'appliquent les prélèvements sociaux et votre TMI.
+        </p>
+        <p>
+          <strong>3. Prélèvements sociaux &amp; IR (TMI) :</strong> Les prélèvements sociaux sont calculés au taux sélectionné (<strong>18,6 %</strong> ou <strong>7,5 %</strong>), et l'impôt sur le revenu estimé correspond à <code>Base imposable × TMI</code>.
+        </p>
+      </div>
+
+      <!-- Paramètres Micro-BIC, Prélèvements sociaux et TMI -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label for="regimeSelect" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+            Régime fiscal
+          </label>
+          <select
+            id="regimeSelect"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+          >
+            <option value="micro-bic" selected>Micro-BIC (30 %, min. 305 €)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="psRateSelect" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+            Prélèvements sociaux
+          </label>
+          <select
+            id="psRateSelect"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+          >
+            <option value="18.6" selected>18,6 %</option>
+            <option value="7.5">7,5 %</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="tmiSelect" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+            TMI
+          </label>
+          <select
+            id="tmiSelect"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+          >
+            <option value="0" selected>0 %</option>
+            <option value="0.11">11 %</option>
+            <option value="0.30">30 %</option>
+            <option value="0.41">41 %</option>
+            <option value="0.45">45 %</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Encadré bleu clair à sa place dans la section 2 affichant l'opération complète en annuel et mensuel -->
+      <div class="rounded-2xl border border-sky-200/90 bg-sky-50/80 p-3.5 sm:p-4 space-y-2.5 tabular-nums">
+        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+          <span class="font-medium text-slate-700">Recettes locatives</span>
+          <span id="opRecettes" class="font-bold text-slate-900 text-right">1 500,00 €/an | 125,00 €/mois</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm border-t border-sky-200/70 pt-2">
+          <span class="font-medium text-slate-700">− Abattement Micro-BIC</span>
+          <span id="opAbattement" class="font-bold text-slate-800 text-right">− 450,00 €/an | − 37,50 €/mois</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm border-t border-sky-200/70 pt-2">
+          <span class="font-bold text-sky-950">= Total base imposable</span>
+          <span id="opBaseImposable" class="font-extrabold text-sky-950 text-right">1 050,00 €/an | 87,50 €/mois</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm border-t border-sky-200/70 pt-2">
+          <span id="opPsLabel" class="font-bold text-slate-900">→ Prélèvements sociaux (18,6 %)</span>
+          <span id="opPsValue" class="font-extrabold text-slate-900 text-right">195,30 €/an | 16,28 €/mois</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Charges annuelles du logement -->
+    <section aria-labelledby="chargesTitle" class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 id="chargesTitle" class="text-base sm:text-lg font-bold text-slate-900">
+            3. Charges annuelles du logement
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500">
+            Ajustez chaque poste via le champ annuel ou son curseur dédié.
+          </p>
+        </div>
+        <span id="chargesCountBadge" class="no-wrap rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 tabular-nums">
+          5 charges
+        </span>
+      </div>
+
+      <!-- Liste des cartes verticales de charges -->
+      <div id="chargesList" class="space-y-3"></div>
+
+      <!-- Formulaire d'ajout d'une nouvelle charge -->
+      <form id="addChargeForm" class="rounded-xl border border-dashed border-slate-300 bg-slate-50/80 p-3.5 space-y-2.5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-600">
+          Ajouter une charge annuelle
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div class="sm:col-span-7">
+            <label for="newChargeLabel" class="sr-only">Intitulé de la nouvelle charge</label>
+            <input
+              type="text"
+              id="newChargeLabel"
+              placeholder="Intitulé (ex. Internet, Frais de gestion)"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:border-slate-900 focus:outline-none"
+            />
+          </div>
+          <div class="sm:col-span-5 flex items-center gap-1.5 flex-nowrap">
+            <label for="newChargeAmount" class="sr-only">Montant annuel en euros</label>
+            <input
+              type="number"
+              id="newChargeAmount"
+              inputmode="decimal"
+              min="0"
+              step="0.01"
+              placeholder="Montant €/an"
+              class="w-full min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900 tabular-nums focus:border-slate-900 focus:outline-none"
+            />
+            <span class="no-wrap text-sm font-bold text-slate-700">€</span>
+          </div>
+        </div>
+        <button
+          type="submit"
+          class="w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 active:bg-slate-950 transition"
+        >
+          + Ajouter la charge
+        </button>
+      </form>
+    </section>
+
+    <!-- 4. Synthèse et tableau récapitulatif -->
+    <section aria-labelledby="recapTitle" class="space-y-4">
+      <!-- Cartes de synthèse avec sigle € sur montants annuels et mensuels -->
+      <div class="space-y-3">
+        <div id="effortNetCard" class="rounded-2xl border border-rose-200 bg-rose-50/80 p-4 sm:p-5 shadow-xs transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <span id="effortNetLabel" class="text-xs font-extrabold uppercase tracking-wider text-rose-700">
+              EFFORT NET
+            </span>
+            <span id="effortNetBadge" class="rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-semibold text-rose-700">
+              Déficit
+            </span>
+          </div>
+          <div class="mt-2 flex flex-wrap items-baseline justify-between gap-2 tabular-nums">
+            <div id="effortNetAnnual" class="text-2xl sm:text-3xl font-extrabold text-rose-700 no-wrap">
+              − 1 394,39 €
+            </div>
+            <div id="effortNetMonthly" class="text-base sm:text-lg font-bold text-rose-600 no-wrap">
+              − 116,20 €/mois
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs tabular-nums">
+            <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Total des sorties
+            </div>
+            <div id="totalSortiesAnnual" class="mt-1.5 text-xl font-extrabold text-slate-900 no-wrap">
+              2 894,39 €
+            </div>
+            <div id="totalSortiesMonthly" class="mt-0.5 text-sm font-semibold text-slate-600 no-wrap">
+              241,20 €/mois
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs tabular-nums">
+            <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Prélèvements sociaux + IR
+            </div>
+            <div id="psPlusIrAnnual" class="mt-1.5 text-xl font-extrabold text-slate-900 no-wrap">
+              195,30 €
+            </div>
+            <div id="psPlusIrMonthly" class="mt-0.5 text-sm font-semibold text-slate-600 no-wrap">
+              16,28 €/mois
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tableau récapitulatif : unités uniquement dans les en-têtes POSTE / €/AN / €/MOIS -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
+        <div>
+          <h2 id="recapTitle" class="text-base sm:text-lg font-bold text-slate-900">
+            Tableau récapitulatif
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500">
+            Vue consolidée annuelle et mensuelle.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-left tabular-nums">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 pr-2">POSTE</th>
+                <th class="py-2.5 px-2 text-right no-wrap">€/AN</th>
+                <th class="py-2.5 pl-2 text-right no-wrap">€/MOIS</th>
+              </tr>
+            </thead>
+            <tbody id="recapTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Charges par défaut (total initial = 2699.09 €/an)
+      const DEFAULT_CHARGES = [
+        { id: 'copro', label: 'Copropriété (eau chaude et froide)', annual: 1454, max: 4000, step: 10 },
+        { id: 'elec', label: 'Électricité', annual: 441.72, max: 2000, step: 1 },
+        { id: 'tf', label: 'Taxe foncière', annual: 407, max: 2500, step: 5 },
+        { id: 'th', label: "Taxe d'habitation", annual: 350, max: 2500, step: 5 },
+        { id: 'pno', label: 'Assurance PNO', annual: 46.37, max: 1000, step: 1 },
+      ];
+
+      // État réactif de l'application
+      const state = {
+        recettesAnnual: 1500,
+        psRate: 0.186,
+        tmi: 0,
+        charges: DEFAULT_CHARGES.map((item) => ({ ...item })),
+      };
+
+      const els = {
+        btnReset: document.getElementById('btnReset'),
+        btnComprendre: document.getElementById('btnComprendre'),
+        comprendrePanel: document.getElementById('comprendrePanel'),
+
+        recettesInput: document.getElementById('recettesInput'),
+        recettesSlider: document.getElementById('recettesSlider'),
+        recettesMonthly: document.getElementById('recettesMonthly'),
+
+        regimeSelect: document.getElementById('regimeSelect'),
+        psRateSelect: document.getElementById('psRateSelect'),
+        tmiSelect: document.getElementById('tmiSelect'),
+
+        opRecettes: document.getElementById('opRecettes'),
+        opAbattement: document.getElementById('opAbattement'),
+        opBaseImposable: document.getElementById('opBaseImposable'),
+        opPsLabel: document.getElementById('opPsLabel'),
+        opPsValue: document.getElementById('opPsValue'),
+
+        chargesList: document.getElementById('chargesList'),
+        chargesCountBadge: document.getElementById('chargesCountBadge'),
+        addChargeForm: document.getElementById('addChargeForm'),
+        newChargeLabel: document.getElementById('newChargeLabel'),
+        newChargeAmount: document.getElementById('newChargeAmount'),
+
+        effortNetCard: document.getElementById('effortNetCard'),
+        effortNetLabel: document.getElementById('effortNetLabel'),
+        effortNetBadge: document.getElementById('effortNetBadge'),
+        effortNetAnnual: document.getElementById('effortNetAnnual'),
+        effortNetMonthly: document.getElementById('effortNetMonthly'),
+
+        totalSortiesAnnual: document.getElementById('totalSortiesAnnual'),
+        totalSortiesMonthly: document.getElementById('totalSortiesMonthly'),
+        psPlusIrAnnual: document.getElementById('psPlusIrAnnual'),
+        psPlusIrMonthly: document.getElementById('psPlusIrMonthly'),
+
+        recapTableBody: document.getElementById('recapTableBody'),
+      };
+
+      function formatNumber(val) {
+        const num = Number.isFinite(val) ? val : 0;
+        return num.toLocaleString('fr-FR', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+      }
+
+      function formatEuroAnnual(val) {
+        return `${formatNumber(val)} €`;
+      }
+
+      function formatEuroMonthly(annualVal) {
+        return `${formatNumber(annualVal / 12)} €/mois`;
+      }
+
+      function formatSignedEuroAnnual(val) {
+        const abs = formatNumber(Math.abs(val));
+        if (val < -0.004) return `− ${abs} €`;
+        if (val > 0.004) return `+ ${abs} €`;
+        return '0,00 €';
+      }
+
+      function formatSignedEuroMonthly(annualVal) {
+        const monthly = annualVal / 12;
+        const abs = formatNumber(Math.abs(monthly));
+        if (monthly < -0.004) return `− ${abs} €/mois`;
+        if (monthly > 0.004) return `+ ${abs} €/mois`;
+        return '0,00 €/mois';
+      }
+
+      function formatSignedPlain(val) {
+        const abs = formatNumber(Math.abs(val));
+        if (val < -0.004) return `− ${abs}`;
+        if (val > 0.004) return `+ ${abs}`;
+        return '0,00';
+      }
+
+      function parseNonNegative(raw) {
+        if (typeof raw === 'number') {
+          return Number.isFinite(raw) && raw >= 0 ? raw : 0;
+        }
+        const normalized = String(raw ?? '').replace(',', '.').trim();
+        const parsed = parseFloat(normalized);
+        return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+      }
+
+      function computeSimulation() {
+        const recettes = Math.max(0, state.recettesAnnual);
+
+        // Micro-BIC 2026 : abattement 30 %, plancher 305 € (plafonné aux recettes)
+        let abattement = 0;
+        if (recettes > 0) {
+          abattement = Math.min(recettes, Math.max(305, recettes * 0.3));
+        }
+
+        const baseImposable = Math.max(0, recettes - abattement);
+        const psRateText = state.psRate === 0.075 ? '7,5 %' : '18,6 %';
+        const psAnnual = baseImposable * state.psRate;
+        const irAnnual = baseImposable * state.tmi;
+        const totalCharges = state.charges.reduce((acc, c) => acc + Math.max(0, c.annual), 0);
+        const totalSorties = totalCharges + psAnnual + irAnnual;
+        const effortNet = recettes - totalSorties;
+
+        return {
+          recettes,
+          abattement,
+          baseImposable,
+          psRateText,
+          psAnnual,
+          irAnnual,
+          psPlusIrAnnual: psAnnual + irAnnual,
+          totalCharges,
+          totalSorties,
+          effortNet,
+        };
+      }
+
+      // Rendu de chaque carte charge selon l'ordre vertical strict :
+      // 1. Intitulé modifiable
+      // 2. Champ annuel + sigle € sur la même ligne
+      // 3. Montant mensuel (€/mois) sur sa propre ligne en dessous
+      // 4. Curseur annuel
+      // 5. Bouton "Supprimer" tout en bas
+      function renderCharges() {
+        try {
+          els.chargesList.innerHTML = '';
+          els.chargesCountBadge.textContent =
+            state.charges.length === 1 ? '1 charge' : `${state.charges.length} charges`;
+
+          state.charges.forEach((charge) => {
+            const maxRange = Math.max(charge.max || 2000, Math.ceil(charge.annual / 100) * 100 + 200);
+            const stepRange = charge.step || 1;
+
+            const card = document.createElement('div');
+            card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5';
+
+            // 1. Intitulé modifiable en haut
+            const titleInput = document.createElement('input');
+            titleInput.type = 'text';
+            titleInput.value = charge.label;
+            titleInput.setAttribute('aria-label', `Intitulé de la charge ${charge.label}`);
+            titleInput.className =
+              'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:border-slate-900 focus:outline-none';
+            titleInput.addEventListener('input', (e) => {
+              charge.label = e.target.value;
+            });
+
+            // 2. Champ annuel (€/an) avec sigle € à côté sur la même ligne
+            const inputRow = document.createElement('div');
+            inputRow.className = 'flex items-center gap-2 flex-nowrap w-full';
+
+            const amountInput = document.createElement('input');
+            amountInput.type = 'number';
+            amountInput.inputMode = 'decimal';
+            amountInput.min = '0';
+            amountInput.step = '0.01';
+            amountInput.value = String(charge.annual);
+            amountInput.setAttribute('aria-label', `Montant annuel en euros pour ${charge.label}`);
+            amountInput.className =
+              'w-full min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-base font-bold text-slate-900 tabular-nums focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10';
+
+            const euroSymbol = document.createElement('span');
+            euroSymbol.className = 'no-wrap text-base font-bold text-slate-700 px-0.5';
+            euroSymbol.textContent = '€';
+
+            inputRow.appendChild(amountInput);
+            inputRow.appendChild(euroSymbol);
+
+            // 3. Montant mensuel (€/mois) sur sa propre ligne juste en dessous
+            const monthlyReadout = document.createElement('div');
+            monthlyReadout.className = 'text-xs sm:text-sm font-semibold text-slate-600 tabular-nums';
+            monthlyReadout.textContent = formatEuroMonthly(charge.annual);
+
+            // 4. Curseur annuel (€/an) juste en dessous
+            const slider = document.createElement('input');
+            slider.type = 'range';
+            slider.min = '0';
+            slider.max = String(maxRange);
+            slider.step = String(stepRange);
+            slider.value = String(Math.min(charge.annual, maxRange));
+            slider.setAttribute('aria-label', `Curseur annuel pour ${charge.label}`);
+            slider.className = 'lmnp-slider';
+
+            amountInput.addEventListener('input', (e) => {
+              const val = parseNonNegative(e.target.value);
+              charge.annual = val;
+              monthlyReadout.textContent = formatEuroMonthly(val);
+              if (val > parseFloat(slider.max)) {
+                slider.max = String(Math.ceil(val / 100) * 100 + 200);
+              }
+              slider.value = String(val);
+              updateDisplay();
+            });
+
+            slider.addEventListener('input', (e) => {
+              const val = parseNonNegative(e.target.value);
+              charge.annual = val;
+              amountInput.value = String(val);
+              monthlyReadout.textContent = formatEuroMonthly(val);
+              updateDisplay();
+            });
+
+            // 5. Bouton "Supprimer" tout en bas de la carte
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.textContent = 'Supprimer';
+            deleteBtn.className =
+              'w-full rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-rose-700 hover:bg-rose-50 active:bg-rose-100 transition';
+            deleteBtn.addEventListener('click', () => {
+              state.charges = state.charges.filter((c) => c.id !== charge.id);
+              renderCharges();
+              updateDisplay();
+            });
+
+            card.appendChild(titleInput);
+            card.appendChild(inputRow);
+            card.appendChild(monthlyReadout);
+            card.appendChild(slider);
+            card.appendChild(deleteBtn);
+
+            els.chargesList.appendChild(card);
+          });
+        } catch (err) {
+          console.error('Erreur de rendu des charges :', err);
+        }
+      }
+
+      // Mise à jour en temps réel de l'opération fiscale, des cartes de synthèse et du tableau
+      function updateDisplay() {
+        try {
+          const sim = computeSimulation();
+
+          els.recettesMonthly.textContent = formatEuroMonthly(sim.recettes);
+
+          // Opération complète dans l'encadré bleu clair
+          els.opRecettes.textContent = `${formatEuroAnnual(sim.recettes)} | ${formatEuroMonthly(sim.recettes)}`;
+          els.opAbattement.textContent = `− ${formatEuroAnnual(sim.abattement)} | − ${formatEuroMonthly(sim.abattement)}`;
+          els.opBaseImposable.textContent = `${formatEuroAnnual(sim.baseImposable)} | ${formatEuroMonthly(sim.baseImposable)}`;
+          els.opPsLabel.textContent = `→ Prélèvements sociaux (${sim.psRateText})`;
+          els.opPsValue.textContent = `${formatEuroAnnual(sim.psAnnual)} | ${formatEuroMonthly(sim.psAnnual)}`;
+
+          // Carte EFFORT NET
+          const isDeficit = sim.effortNet < -0.004;
+          const isSurplus = sim.effortNet > 0.004;
+
+          if (isDeficit) {
+            els.effortNetCard.className =
+              'rounded-2xl border border-rose-200 bg-rose-50/80 p-4 sm:p-5 shadow-xs transition-colors';
+            els.effortNetLabel.className = 'text-xs font-extrabold uppercase tracking-wider text-rose-700';
+            els.effortNetBadge.className = 'rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-semibold text-rose-700';
+            els.effortNetBadge.textContent = 'Déficit';
+            els.effortNetAnnual.className = 'text-2xl sm:text-3xl font-extrabold text-rose-700 no-wrap';
+            els.effortNetMonthly.className = 'text-base sm:text-lg font-bold text-rose-600 no-wrap';
+          } else if (isSurplus) {
+            els.effortNetCard.className =
+              'rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 sm:p-5 shadow-xs transition-colors';
+            els.effortNetLabel.className = 'text-xs font-extrabold uppercase tracking-wider text-emerald-700';
+            els.effortNetBadge.className = 'rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700';
+            els.effortNetBadge.textContent = 'Excédent';
+            els.effortNetAnnual.className = 'text-2xl sm:text-3xl font-extrabold text-emerald-700 no-wrap';
+            els.effortNetMonthly.className = 'text-base sm:text-lg font-bold text-emerald-600 no-wrap';
+          } else {
+            els.effortNetCard.className =
+              'rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs transition-colors';
+            els.effortNetLabel.className = 'text-xs font-extrabold uppercase tracking-wider text-slate-700';
+            els.effortNetBadge.className = 'rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700';
+            els.effortNetBadge.textContent = 'Équilibre';
+            els.effortNetAnnual.className = 'text-2xl sm:text-3xl font-extrabold text-slate-900 no-wrap';
+            els.effortNetMonthly.className = 'text-base sm:text-lg font-bold text-slate-600 no-wrap';
+          }
+
+          els.effortNetAnnual.textContent = formatSignedEuroAnnual(sim.effortNet);
+          els.effortNetMonthly.textContent = formatSignedEuroMonthly(sim.effortNet);
+
+          // Cartes Total des sorties & Prélèvements sociaux + IR
+          els.totalSortiesAnnual.textContent = formatEuroAnnual(sim.totalSorties);
+          els.totalSortiesMonthly.textContent = formatEuroMonthly(sim.totalSorties);
+          els.psPlusIrAnnual.textContent = formatEuroAnnual(sim.psPlusIrAnnual);
+          els.psPlusIrMonthly.textContent = formatEuroMonthly(sim.psPlusIrAnnual);
+
+          // Tableau récapitulatif : aucun suffixe €/an ou €/mois répété sur les lignes
+          const rows = [
+            {
+              poste: 'Recettes locatives',
+              an: formatNumber(sim.recettes),
+              mois: formatNumber(sim.recettes / 12),
+              cls: 'text-slate-800',
+            },
+            {
+              poste: 'Charges du logement',
+              an: formatNumber(sim.totalCharges),
+              mois: formatNumber(sim.totalCharges / 12),
+              cls: 'text-slate-800',
+            },
+            {
+              poste: 'Prélèvements sociaux',
+              an: formatNumber(sim.psAnnual),
+              mois: formatNumber(sim.psAnnual / 12),
+              cls: 'text-slate-800',
+            },
+            {
+              poste: 'Impôt sur le revenu (IR)',
+              an: formatNumber(sim.irAnnual),
+              mois: formatNumber(sim.irAnnual / 12),
+              cls: 'text-slate-800',
+            },
+            {
+              poste: 'Total des sorties',
+              an: formatNumber(sim.totalSorties),
+              mois: formatNumber(sim.totalSorties / 12),
+              cls: 'font-bold bg-slate-50 text-slate-900',
+            },
+            {
+              poste: 'Effort net',
+              an: formatSignedPlain(sim.effortNet),
+              mois: formatSignedPlain(sim.effortNet / 12),
+              cls: isDeficit
+                ? 'font-extrabold text-rose-700 bg-rose-50/60'
+                : isSurplus
+                ? 'font-extrabold text-emerald-700 bg-emerald-50/60'
+                : 'font-extrabold text-slate-900',
+            },
+          ];
+
+          els.recapTableBody.innerHTML = rows
+            .map(
+              (r) => `
+              <tr class="${r.cls}">
+                <td class="py-2.5 pr-2">${r.poste}</td>
+                <td class="py-2.5 px-2 text-right no-wrap">${r.an}</td>
+                <td class="py-2.5 pl-2 text-right no-wrap">${r.mois}</td>
+              </tr>
+            `
+            )
+            .join('');
+        } catch (err) {
+          console.error('Erreur lors de la mise à jour de l’affichage :', err);
+        }
+      }
+
+      function initEvents() {
+        els.recettesInput.addEventListener('input', (e) => {
+          const val = parseNonNegative(e.target.value);
+          state.recettesAnnual = val;
+          if (val > parseFloat(els.recettesSlider.max)) {
+            els.recettesSlider.max = String(Math.ceil(val / 1000) * 1000 + 5000);
+          }
+          els.recettesSlider.value = String(val);
+          updateDisplay();
+        });
+
+        els.recettesSlider.addEventListener('input', (e) => {
+          const val = parseNonNegative(e.target.value);
+          state.recettesAnnual = val;
+          els.recettesInput.value = String(val);
+          updateDisplay();
+        });
+
+        els.psRateSelect.addEventListener('change', (e) => {
+          const parsed = parseFloat(e.target.value);
+          state.psRate = Number.isFinite(parsed) ? parsed / 100 : 0.186;
+          updateDisplay();
+        });
+
+        els.tmiSelect.addEventListener('change', (e) => {
+          const parsed = parseFloat(e.target.value);
+          state.tmi = Number.isFinite(parsed) ? parsed : 0;
+          updateDisplay();
+        });
+
+        els.btnComprendre.addEventListener('click', () => {
+          const willOpen = els.comprendrePanel.classList.contains('hidden');
+          els.comprendrePanel.classList.toggle('hidden', !willOpen);
+          els.btnComprendre.setAttribute('aria-expanded', String(willOpen));
+        });
+
+        els.addChargeForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const labelText = (els.newChargeLabel.value || '').trim() || 'Charge supplémentaire';
+          const amountVal = parseNonNegative(els.newChargeAmount.value);
+          const id = `custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+          const maxRange = Math.max(2000, Math.ceil(amountVal / 100) * 100 + 500);
+
+          state.charges.push({
+            id,
+            label: labelText,
+            annual: amountVal,
+            max: maxRange,
+            step: 1,
+          });
+
+          els.newChargeLabel.value = '';
+          els.newChargeAmount.value = '';
+          renderCharges();
+          updateDisplay();
+        });
+
+        els.btnReset.addEventListener('click', () => {
+          state.recettesAnnual = 1500;
+          state.psRate = 0.186;
+          state.tmi = 0;
+          state.charges = DEFAULT_CHARGES.map((item) => ({ ...item }));
+
+          els.recettesInput.value = '1500';
+          els.recettesSlider.max = '25000';
+          els.recettesSlider.value = '1500';
+          els.psRateSelect.value = '18.6';
+          els.tmiSelect.value = '0';
+
+          renderCharges();
+          updateDisplay();
+        });
+      }
+
+      initEvents();
+      renderCharges();
+      updateDisplay();
+    })();
+  </script>
+</body>
+</html>
